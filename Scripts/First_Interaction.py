@@ -22,7 +22,7 @@ projekt.setCrs(QgsCoordinateReferenceSystem("EPSG:25832"))
 # Vektorlayer hinzufügen
 # Pfad relativ zum QGIS-Profilordner (ggf. Ordnernamen des Plugins anpassen)
 plugin_dir = os.path.join(QgsApplication.qgisSettingsDirPath(), "python", "plugins", "Introduction-to-QGIS-Plugin-Development")
-pfad = os.path.join(plugin_dir, "Workshop Daten", "liegenschaftskataster-nutzart", "liegenschaftskataster-nutzart.shp")
+pfad = os.path.join(plugin_dir, "Data", "liegenschaftskataster-nutzart", "liegenschaftskataster-nutzart.shp")
 layer = QgsVectorLayer(pfad, "Nutzart", "ogr")
 QgsProject.instance().addMapLayer(layer)
 
