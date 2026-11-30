@@ -40,7 +40,7 @@ Put your new widgets into the group box **Your buttons**.
 - **Task 1 – Aerial image:** Add a button with objectName `btnAddWms` (text e.g. *Add aerial image*) and make the commented code for TASK 1 usable.
 - **Task 2 – Workshop data:** Add a button `btnAddShapefile` that loads the shapefile from `Data/`.
 - **Task 3 – Own layer:** Add a button `btnCreatePointLayer` that creates a temporary point layer.
-- **Task 4 – Layer selection:** Add a `QgsMapLayerComboBox` (`mapLayerComboBox`) and a button `btnZoomToLayer`. Select a layer in the dropdown, click the button → the map zooms to that layer.
+- **Task 4 – Layer selection:** Add a `QgsMapLayerComboBox` (`mMapLayerComboBox`) and a button `btnZoomToLayer`. Select a layer in the dropdown, click the button → the map zooms to that layer.
   The widget is in the Designer's widget box under **QGIS custom widgets** (on Windows use *Qt Designer with QGIS custom widgets* from the start menu).
 - **Task 5 – New attribute:** Add a `QLineEdit` (`lineEditFieldName`) and a button `btnAddField`. Typing a name and clicking the button adds a new text attribute to the layer selected in the dropdown from Task 4.
   Try it with your memory layer from Task 3. (Shapefiles allow max. 10 characters per field name.)
