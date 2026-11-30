@@ -1,3 +1,4 @@
+# Funktioniert in QGIS 3 und QGIS 4 (qgis.PyQt wählt automatisch PyQt5 bzw. PyQt6)
 from qgis.PyQt.QtWidgets import QDialog, QLineEdit, QMessageBox, QPushButton, QVBoxLayout
 
 # Beispiel für PyQt Code (für die Arbeit ohne Qt-Designer)

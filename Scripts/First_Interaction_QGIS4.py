@@ -1,3 +1,6 @@
+# Version für QGIS 4 (Qt6) - funktioniert auch in QGIS 3.38 und neuer.
+# Für ältere QGIS-3-Versionen: First_Interaction_QGIS3.py
+
 # WMS hinzufügen
 wms_url = (
     "url=https://www.wms.nrw.de/geobasis/wms_nw_dop"

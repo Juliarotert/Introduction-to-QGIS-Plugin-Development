@@ -8,6 +8,9 @@ Change values (names, coordinates, zoom factor, ...) and run them again – just
 
 > The console already imports `qgis.core`, `qgis.gui`, the Qt classes and `os`.
 > `iface` is the QGIS interface: your entry point to the map canvas, layers, toolbars, ...
+>
+> **QGIS 3 or QGIS 4?** Almost everything is identical. The only difference in the snippets is the field type in step 5 – both variants are given there.
+> All snippets are also collected in a script: [`Scripts/First_Interaction_QGIS4.py`](Scripts/First_Interaction_QGIS4.py) / [`Scripts/First_Interaction_QGIS3.py`](Scripts/First_Interaction_QGIS3.py).
 
 ### 1. Add a WMS layer (aerial image of NRW)
 A raster layer is created from a WMS URL and added to the project.
@@ -48,6 +51,8 @@ QgsProject.instance().addMapLayer(layer)
 
 ### 5. Create a temporary (memory) layer
 A new, empty point layer with one text attribute `Name` – it only exists in memory.
+
+**QGIS 4** (also works in QGIS ≥ 3.38):
 ```python
 layer = QgsVectorLayer("Point?crs=EPSG:25832", "My_Temporary_Layer", "memory")
 provider = layer.dataProvider()
@@ -55,6 +60,16 @@ provider.addAttributes([QgsField("Name", QMetaType.Type.QString)])
 layer.updateFields()
 QgsProject.instance().addMapLayer(layer)
 ```
+
+**QGIS 3:**
+```python
+layer = QgsVectorLayer("Point?crs=EPSG:25832", "My_Temporary_Layer", "memory")
+provider = layer.dataProvider()
+provider.addAttributes([QgsField("Name", QVariant.String)])
+layer.updateFields()
+QgsProject.instance().addMapLayer(layer)
+```
+> Why? Qt6 removed `QVariant.Type`, so QGIS 4 uses `QMetaType.Type` for field types.
 
 ### 6. Add a feature to the memory layer
 A feature = geometry + attributes. Run it a few times with other coordinates and names.
@@ -106,18 +121,25 @@ iface.mapCanvas().refresh()
 ### 11. Run a complete script: Green space analysis
 Now a whole script instead of single lines: *Python Console > Show Editor* (notepad icon) > *Open Script...* > [`Scripts/Green_Space_Analysis.py`](Scripts/Green_Space_Analysis.py) > *Run Script* (▶).
 
-The script asks which land-use types count as green space and how far people may walk. It then creates a new green-space layer, calculates a walking-distance zone, finds the residential areas outside of it, and styles and labels all results. Afterwards, read the code: dialogs, processing algorithms, renderers and labels are all in there.
+This script works in QGIS 3 and QGIS 4. The script asks which land-use types count as green space and how far people may walk. It then creates a new green-space layer, calculates a walking-distance zone, finds the residential areas outside of it, and styles and labels all results. Afterwards, read the code: dialogs, processing algorithms, renderers and labels are all in there.
 
 ## Plugin-Development
 
-This repository **is** a QGIS plugin. Clone it directly into your QGIS plugin folder:
+This repository **is** a QGIS plugin – the same code runs in QGIS 3 and QGIS 4. Clone it directly into the plugin folder of your QGIS version:
 
+**QGIS 4:**
 ```bash
 cd ~/.local/share/QGIS/QGIS4/profiles/default/python/plugins/
 git clone <repository-url>
 ```
 
-(Windows: `%APPDATA%\QGIS\QGIS4\profiles\default\python\plugins\`)
+**QGIS 3:**
+```bash
+cd ~/.local/share/QGIS/QGIS3/profiles/default/python/plugins/
+git clone <repository-url>
+```
+
+(Windows: `%APPDATA%\QGIS\QGIS4\profiles\default\python\plugins\` or `%APPDATA%\QGIS\QGIS3\profiles\default\python\plugins\`)
 
 Then restart QGIS, open *Plugins > Manage and Install Plugins... > Installed* and activate **My First Plugin (CHANGE ME)**.
 Also install the plugin **Plugin Reloader**: after every change, reload your plugin with it instead of restarting QGIS.
@@ -148,8 +170,13 @@ Workflow for every task: edit `.ui` in Qt Designer → save → uncomment the `c
 
 Open the dialog in Qt Designer:
 ```bash
-/usr/lib/qt6/bin/designer workshop_dialog.ui
+/usr/lib/qt6/bin/designer workshop_dialog.ui    # QGIS 4 (Qt6 Designer)
+designer workshop_dialog.ui                     # QGIS 3 (Qt5 Designer)
 ```
+> Use the Designer that matches your QGIS version. A `.ui` file saved with the Qt6 Designer may contain enum names (e.g. `Qt::Orientation::Vertical`) that older QGIS 3 versions cannot read.
+
+> **How does one plugin run in both versions?** QGIS provides the module `qgis.PyQt`, which loads PyQt5 in QGIS 3 and PyQt6 in QGIS 4 – so always import Qt classes from `qgis.PyQt...`, never from `PyQt5`/`PyQt6` directly. The few real differences are handled in the code:
+> `QAction` (moved from `QtWidgets` to `QtGui`, see `plugin.py`) and the field type `QVariant.String` vs. `QMetaType.Type.QString` (see `workshop_dialog.py`).
 Put your new widgets into the group box **Your buttons**.
 
 - **Task 0 – Make it yours:** Replace all `CHANGE ME` values in `metadata.txt`. Reload the plugin and check the Plugin Manager.
@@ -166,7 +193,7 @@ Put your new widgets into the group box **Your buttons**.
 ### Bonus tasks
 
 - Change the window title and the intro text in Qt Designer.
-- Write your own method: e.g. a button that deletes all features of the active layer (see `Scripts/First_Interaction.py`).
-- Show only vector layers in the dropdown (Designer property `filters`, or in Python `self.mapLayerComboBox.setFilters(Qgis.LayerFilter.VectorLayer)`).
+- Write your own method: e.g. a button that deletes all features of the active layer (see `Scripts/First_Interaction_QGIS4.py` / `Scripts/First_Interaction_QGIS3.py`).
+- Show only vector layers in the dropdown (Designer property `filters`, or in Python `self.mapLayerComboBox.setFilters(Qgis.LayerFilter.VectorLayer)`; in QGIS 3 < 3.34 use `QgsMapLayerProxyModel.VectorLayer`).
 - Add a `QComboBox` next to the field name in Task 5 so the user can choose the field type (text, integer, decimal).
 - Replace `icon.svg` with your own icon.
