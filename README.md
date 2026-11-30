@@ -11,14 +11,7 @@ Collection of Material for a Workshop about QGIS Plugin Development.
 You need **QGIS 4.x** (Qt6) **or QGIS 3.x** (Qt5, ≥ 3.22, ideally the current LTR) and the matching **Qt Designer** (ideally with the QGIS custom widgets).
 The workshop material works with both versions – where something differs, both variants are given (marked **QGIS 3** / **QGIS 4**).
 
-QGIS download: https://www.qgis.org/download/
-
-| | QGIS 4 | QGIS 3 |
-|---|---|---|
-| Qt / PyQt | Qt6 / PyQt6 | Qt5 / PyQt5 |
-| Qt Designer | Qt6 Designer | Qt5 Designer |
-| Plugin folder (Linux) | `~/.local/share/QGIS/QGIS4/profiles/default/python/plugins/` | `~/.local/share/QGIS/QGIS3/profiles/default/python/plugins/` |
-| Plugin folder (Windows) | `%APPDATA%\QGIS\QGIS4\profiles\default\python\plugins\` | `%APPDATA%\QGIS\QGIS3\profiles\default\python\plugins\` |
+QGIS download page: https://www.qgis.org/download/
 
 ### Windows
 1. Download QGIS (QGIS 4 or the QGIS 3 LTR)
@@ -52,6 +45,10 @@ sudo dnf install qgis python3-qgis qt5-designer
 ```
 
 ### Check before the workshop
-1. Start QGIS once (this creates the profile folder). *Help > About* shows version 4.x or 3.x.
-2. *Plugins > Python Console* opens and `print(Qgis.version())` works.
-3. Open Qt Designer: in the *Widget Box* on the left there is a section **QGIS custom widgets** (only needed for Task 4 – if it is missing, the rest still works).
+1. Start QGIS once (this creates the profile folder). 
+2. Open Qt Designer: in the *Widget Box* on the left there is a section **QGIS custom widgets** (only needed for Task 4 – if it is missing, the rest still works).
+
+
+## Exercises
+1. [PyQGIS](https://github.com/Juliarotert/Introduction-to-QGIS-Plugin-Development/blob/main/Exercises/Hands-On%20PyQGIS.md)
+2. [QGIS Plugin Development](https://github.com/Juliarotert/Introduction-to-QGIS-Plugin-Development/blob/main/Exercises/Hands-On%20Plugin%20Development.md)

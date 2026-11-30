@@ -8,7 +8,7 @@ Change values (names, coordinates, zoom factor, ...) and run them again – just
 > `iface` is the QGIS interface: your entry point to the map canvas, layers, toolbars, ...
 >
 > **QGIS 3 or QGIS 4?** Almost everything is identical. The only difference in the snippets is the field type in step 5 – both variants are given there.
-> All snippets are also collected in a script: [`Scripts/First_Interaction_QGIS4.py`](Scripts/First_Interaction_QGIS4.py) / [`Scripts/First_Interaction_QGIS3.py`](Scripts/First_Interaction_QGIS3.py).
+> All snippets are also collected in a script: [`Scripts/First_Interaction_QGIS4.py`](../Scripts/First_Interaction_QGIS4.py) / [`Scripts/First_Interaction_QGIS3.py`](../Scripts/First_Interaction_QGIS3.py).
 
 ## Task 1: Interact with QGIS via Python Console
 ### 1. Add a WMS layer (aerial image of NRW)
@@ -118,6 +118,6 @@ iface.mapCanvas().refresh()
 ```
 
 ## Task 2: Run a complete script: Green space analysis
-Now a whole script instead of single lines: *Python Console > Show Editor* (notepad icon) > *Open Script...* > [`Scripts/Green_Space_Analysis.py`](Scripts/Green_Space_Analysis.py) > *Run Script* (▶).
+Now a whole script instead of single lines: *Python Console > Show Editor* (notepad icon) > *Open Script...* > [`Scripts/Green_Space_Analysis.py`](../Scripts/Green_Space_Analysis.py) > *Run Script* (▶).
 
 This script works in QGIS 3 and QGIS 4. The script asks which land-use types count as green space and how far people may walk. It then creates a new green-space layer, calculates a walking-distance zone, finds the residential areas outside of it, and styles and labels all results. Afterwards, read the code: dialogs, processing algorithms, renderers and labels are all in there.
