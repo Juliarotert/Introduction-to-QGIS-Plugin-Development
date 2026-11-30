@@ -78,7 +78,8 @@ feat.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(405000, 5757000)))
 feat.setAttribute("Name", "Münster")
 provider.addFeature(feat)
 layer.updateExtents()
-iface.mapCanvas().refresh()
+iface.mapCanvas().refreshAllLayers()
+iface.zoomToActiveLayer()
 iface.showAttributeTable(layer)
 ```
 
@@ -86,35 +87,25 @@ iface.showAttributeTable(layer)
 Two ways to get a layer object: the active (selected) layer, or by its name.
 ```python
 layer = iface.activeLayer()
-layer = QgsProject.instance().mapLayersByName("Nutzart")[0]
 print(layer.name(), layer.crs().authid(), layer.featureCount())
 ```
 
 ### 8. Look at features and attributes
 Loops over the first features of the active layer and prints attributes and area.
 ```python
-layer = iface.activeLayer()
+layer = QgsProject.instance().mapLayersByName("Nutzart")[0]
 for i, feat in enumerate(layer.getFeatures()):
-    print(feat["nutzart"], feat.geometry().area())
+    print(feat["nutzart"])
     if i == 9:
         break
 ```
 
-### 9. Useful helpers
-Zoom to the active layer, open its attribute table, refresh the map.
+### 9. Delete all features of a layer
+⚠️ Edits the data source! Only use it on your memory layer.
 ```python
-iface.zoomToActiveLayer()
-iface.showAttributeTable(iface.activeLayer())
-iface.mapCanvas().refresh()
-```
-
-### 10. Delete all features of a layer
-⚠️ Edits the data source! Only use it on your memory layer (select it first).
-```python
-layer = iface.activeLayer()
+layer = QgsProject.instance().mapLayersByName("My_Temporary_Layer")[0]
 with edit(layer):
     layer.deleteFeatures(layer.allFeatureIds())
-iface.mapCanvas().refresh()
 ```
 
 ## Task 2: Run a complete script: Green space analysis

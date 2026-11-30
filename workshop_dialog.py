@@ -65,22 +65,22 @@ class WorkshopDialog(QDialog, FORM_CLASS):
         self.btnZoomIn.clicked.connect(self.zoom_in)
 
         # TASK 1: add a QPushButton with objectName "btnAddWms", then uncomment:
-        # self.btnAddWms.clicked.connect(self.add_wms_layer)
+        #self.btnAddWms.clicked.connect(self.add_wms_layer)
 
         # TASK 2: add a QPushButton with objectName "btnAddShapefile", then uncomment:
-        # self.btnAddShapefile.clicked.connect(self.add_shapefile)
+        #self.btnAddShapefile.clicked.connect(self.add_shapefile)
 
         # TASK 3: add a QPushButton with objectName "btnCreatePointLayer", then uncomment:
-        # self.btnCreatePointLayer.clicked.connect(self.create_point_layer)
+        #self.btnCreatePointLayer.clicked.connect(self.create_point_layer)
 
-        # TASK 4: add a QgsMapLayerComboBox with objectName "mapLayerComboBox" AND
+        # TASK 4: add a QgsMapLayerComboBox with objectName "mMapLayerComboBox" AND
         #         a QPushButton with objectName "btnZoomToLayer", then uncomment:
-        # self.btnZoomToLayer.clicked.connect(self.zoom_to_layer)
+        #self.btnZoomToLayer.clicked.connect(self.zoom_to_layer)
 
         # TASK 5: add a QLineEdit with objectName "lineEditFieldName" AND
         #         a QPushButton with objectName "btnAddField", then uncomment:
         #         (uses the layer dropdown from TASK 4!)
-        # self.btnAddField.clicked.connect(self.add_text_field)
+        #self.btnAddField.clicked.connect(self.add_text_field)
 
     # ----------------------------------------------------------------------
     # Small helper: show a message in the blue bar above the map
@@ -159,7 +159,7 @@ class WorkshopDialog(QDialog, FORM_CLASS):
     # TASK 4 - zoom to the layer selected in the layer dropdown
     # ======================================================================
     def zoom_to_layer(self):
-        layer = self.mapLayerComboBox.currentLayer()
+        layer = self.mMapLayerComboBox.currentLayer()
         if layer is None:
             self.iface.messageBar().pushWarning("My First Plugin", "Please select a layer.")
             return
@@ -172,7 +172,7 @@ class WorkshopDialog(QDialog, FORM_CLASS):
     # TASK 5 - add a new text attribute to the layer selected in the dropdown
     # ======================================================================
     def add_text_field(self):
-        layer = self.mapLayerComboBox.currentLayer()
+        layer = self.mMapLayerComboBox.currentLayer()
         field_name = self.lineEditFieldName.text().strip()
 
         # First check the input, then change the data

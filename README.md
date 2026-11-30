@@ -50,5 +50,5 @@ sudo dnf install qgis python3-qgis qt5-designer
 
 
 ## Exercises
-1. [PyQGIS](https://github.com/Juliarotert/Introduction-to-QGIS-Plugin-Development/blob/main/Exercises/Hands-On%20PyQGIS.md)
-2. [QGIS Plugin Development](https://github.com/Juliarotert/Introduction-to-QGIS-Plugin-Development/blob/main/Exercises/Hands-On%20Plugin%20Development.md)
+1. [PyQGIS](https://github.com/Juliarotert/Introduction-to-QGIS-Plugin-Development/blob/main/Exercises/01%20Hands-On%20PyQGIS.md)
+2. [QGIS Plugin Development](https://github.com/Juliarotert/Introduction-to-QGIS-Plugin-Development/blob/main/Exercises/02%20Hands-On%20Plugin%20Development.md)
