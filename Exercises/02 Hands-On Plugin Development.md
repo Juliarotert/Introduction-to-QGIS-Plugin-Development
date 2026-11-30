@@ -1,4 +1,4 @@
-# Hands-On QGIS Plugin Development
+# 02 Hands-On QGIS Plugin Development
 ## Plugin-Development
 
 This repository **is** a QGIS plugin – the same code runs in QGIS 3 and QGIS 4. Clone it directly into the plugin folder of your QGIS version:

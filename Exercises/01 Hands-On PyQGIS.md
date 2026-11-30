@@ -1,4 +1,4 @@
-# Hands-On PyQGIS
+# 01 Hands-On PyQGIS
 ## PyQGIS and QGIS Python Console
 Open the Python Console: *Plugins > Python Console* (or `Ctrl+Alt+P`).
 Copy the snippets below **one after another** into the console and watch what happens in QGIS.
